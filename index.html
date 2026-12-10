@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIKETIN — Platform Pemesanan & Manajemen Tiket Event Online</title>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 & Bootstrap Icons (Sesuai Tech Stack PRD) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg sticky-top navbar-tiketin">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <span class="brand-badge"><i class="bi bi-ticket-perforated-fill"></i></span>
+        <span class="brand-text">TIKET<span class="text-accent">IN</span></span>
+      </a>
+
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <i class="bi bi-list fs-2 text-primary-dark"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3">
+          <li class="nav-item"><a class="nav-link active" href="#beranda">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="#katalog-event">Jelajahi Event</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cara-kerja">Cara Pesan</a></li>
+          <li class="nav-item"><a class="nav-link" href="#organizer">Untuk Organizer</a></li>
+        </ul>
+
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-tiketin px-3" data-bs-toggle="modal" data-bs-target="#authModal" data-mode="login">
+            Masuk
+          </button>
+          <button class="btn btn-primary-tiketin px-3" data-bs-toggle="modal" data-bs-target="#authModal" data-mode="register">
+            Daftar Akun
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header id="beranda" class="hero-section">
+    <div class="container position-relative z-1">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7 text-white">
+          <div class="pill-tag mb-3">
+            <i class="bi bi-lightning-charge-fill text-accent me-1"></i>
+            E-Ticket QR Instan &bull; Verifikasi Otomatis
+          </div>
+          <h1 class="display-5 fw-extrabold mb-3 lh-sm">
+            Pesan Tiket Acara Favoritmu Tanpa Antre &amp; Tanpa Ribet.
+          </h1>
+          <p class="lead text-white-75 mb-4">
+            Temukan seminar, konser musik, festival, hingga kompetisi kampus. Bayar lewat QRIS atau Virtual Account, dan dapatkan E-Ticket ber-QR Code langsung di akunmu.
+          </p>
+
+          <!-- Search & Filter Box -->
+          <div class="search-card p-2 p-md-3 rounded-4 shadow-lg">
+            <form id="heroSearchForm" class="row g-2 align-items-center">
+              <div class="col-md-5">
+                <div class="input-group">
+                  <span class="input-group-text bg-transparent border-0 text-muted"><i class="bi bi-search"></i></span>
+                  <input type="text" id="searchInput" class="form-control border-0 shadow-none" placeholder="Cari nama acara atau kota..." />
+                </div>
+              </div>
+              <div class="col-md-4 border-start-md">
+                <select id="categorySelect" class="form-select border-0 shadow-none text-dark fw-medium">
+                  <option value="all">Semua Kategori</option>
+                  <option value="Konser & Pertunjukan">Konser &amp; Pertunjukan</option>
+                  <option value="Seminar & Workshop">Seminar &amp; Workshop</option>
+                  <option value="Kegiatan Pendidikan">Kegiatan Pendidikan</option>
+                  <option value="Festival & Pameran">Festival &amp; Pameran</option>
+                  <option value="Kegiatan Komunitas">Kegiatan Komunitas</option>
+                </select>
+              </div>
+              <div class="col-md-3 d-grid">
+                <button type="submit" class="btn btn-accent-tiketin fw-bold py-2 rounded-3">
+                  Cari Event
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Highlight KPI -->
+          <div class="row g-3 mt-4 pt-2">
+            <div class="col-4">
+              <div class="fw-bold fs-4">100%</div>
+              <small class="text-white-75">Stok Real-Time</small>
+            </div>
+            <div class="col-4">
+              <div class="fw-bold fs-4">&lt; 1 Menit</div>
+              <small class="text-white-75">Terbit E-Ticket</small>
+            </div>
+            <div class="col-4">
+              <div class="fw-bold fs-4">QR Secure</div>
+              <small class="text-white-75">Anti Tiket Ganda</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Preview E-Ticket Card -->
+        <div class="col-lg-5">
+          <div class="eticket-showcase mx-auto">
+            <div class="eticket-top">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-warning text-dark fw-semibold">CONTOH E-TICKET</span>
+                <span class="small text-white-75 font-monospace">#TKT-2026-8891</span>
+              </div>
+              <h5 class="fw-bold text-white mb-1">ITS Tech &amp; Innovation Summit 2026</h5>
+              <p class="small text-white-75 mb-0"><i class="bi bi-geo-alt-fill me-1"></i>Graha Sepuluh Nopember, Surabaya</p>
+            </div>
+            <div class="eticket-divider"></div>
+            <div class="eticket-bottom bg-white">
+              <div class="row align-items-center">
+                <div class="col-7">
+                  <div class="small text-muted">Kategori Tiket</div>
+                  <div class="fw-bold text-primary-dark mb-2">VIP Pass (1 Orang)</div>
+                  <div class="small text-muted">Jadwal</div>
+                  <div class="fw-semibold text-dark small mb-2">Sabtu, 20 Des 2026 &bull; 09:00 WIB</div>
+                  <span class="badge bg-success-subtle text-success border border-success-subtle">
+                    <i class="bi bi-check-circle-fill me-1"></i>Status: VALID
+                  </span>
+                </div>
+                <div class="col-5 text-center">
+                  <div class="qr-box p-2 rounded-3 border">
+                    <i class="bi bi-qr-code-scan display-4 text-primary-dark"></i>
+                    <div class="extra-small text-muted mt-1">Scan saat Check-in</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- KATALOG EVENT SECTION -->
+  <section id="katalog-event" class="py-5">
+    <div class="container py-3">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
+        <div>
+          <span class="text-secondary-blue fw-bold text-uppercase small tracking-wide">Eksplorasi Acara</span>
+          <h2 class="fw-bold text-primary-dark mt-1 mb-0">Event Populer &amp; Terbaru</h2>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="d-flex flex-wrap gap-2" id="categoryPills">
+          <button class="btn btn-sm pill-filter active" data-cat="all">Semua</button>
+          <button class="btn btn-sm pill-filter" data-cat="Konser & Pertunjukan">Konser</button>
+          <button class="btn btn-sm pill-filter" data-cat="Seminar & Workshop">Seminar &amp; Workshop</button>
+          <button class="btn btn-sm pill-filter" data-cat="Kegiatan Pendidikan">Pendidikan</button>
+          <button class="btn btn-sm pill-filter" data-cat="Festival & Pameran">Festival</button>
+          <button class="btn btn-sm pill-filter" data-cat="Kegiatan Komunitas">Komunitas</button>
+        </div>
+      </div>
+
+      <!-- Grid Cards Event (Di-render via JS) -->
+      <div class="row g-4" id="eventGrid"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="text-center py-5 d-none">
+        <i class="bi bi-calendar-x display-4 text-muted"></i>
+        <h5 class="mt-3 fw-bold text-primary-dark">Event tidak ditemukan</h5>
+        <p class="text-muted">Coba ubah kata kunci pencarian atau pilih kategori lainnya.</p>
+        <button id="resetFilterBtn" class="btn btn-outline-tiketin btn-sm">Reset Pencarian</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARA KERJA / ALUR PEMESANAN SECTION -->
+  <section id="cara-kerja" class="py-5 bg-white border-top border-bottom">
+    <div class="container py-3">
+      <div class="text-center max-w-600 mx-auto mb-5">
+        <span class="text-secondary-blue fw-bold text-uppercase small">Alur Pemesanan Digital</span>
+        <h2 class="fw-bold text-primary-dark mt-1">4 Langkah Mudah Masuk ke Event</h2>
+        <p class="text-muted mb-0">Sistem terintegrasi penuh dari pemilihan kategori tiket hingga pemindaian QR Code di pintu masuk.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="step-card h-100 p-4 rounded-4">
+            <div class="step-num">01</div>
+            <h5 class="fw-bold text-primary-dark mt-3">Pilih Event &amp; Tiket</h5>
+            <p class="text-muted small mb-0">Cari acara yang kamu inginkan, cek sisa kuota real-time, lalu pilih kategori (Early Bird, Regular, atau VIP).</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="step-card h-100 p-4 rounded-4">
+            <div class="step-num">02</div>
+            <h5 class="fw-bold text-primary-dark mt-3">Checkout &amp; Reservasi</h5>
+            <p class="text-muted small mb-0">Isi data peserta dan dapatkan nomor booking unik. Stok otomatis terkunci selama 15 menit masa pembayaran.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="step-card h-100 p-4 rounded-4">
+            <div class="step-num">03</div>
+            <h5 class="fw-bold text-primary-dark mt-3">Bayar &amp; Terbit E-Ticket</h5>
+            <p class="text-muted small mb-0">Bayar via QRIS, Virtual Account, atau E-Wallet. Sistem otomatis menerbitkan E-Ticket PDF &amp; QR Code unik.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="step-card h-100 p-4 rounded-4">
+            <div class="step-num">04</div>
+            <h5 class="fw-bold text-primary-dark mt-3">Scan QR Check-In</h5>
+            <p class="text-muted small mb-0">Tunjukkan QR Code kepada Ticket Officer di lokasi. Validasi berlangsung kurang dari 3 detik tanpa tiket kertas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORGANIZER CTA BANNER -->
+  <section id="organizer" class="py-5">
+    <div class="container py-2">
+      <div class="cta-organizer rounded-4 p-4 p-md-5 text-white">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <span class="badge bg-warning text-dark fw-bold mb-2">DASHBOARD PENYELENGGARA</span>
+            <h2 class="fw-bold mb-2">Selenggarakan Acara Kampus atau Konsermu di TIKETIN</h2>
+            <p class="text-white-75 mb-0">
+              Kelola kategori tiket, pantau kuota terjual secara langsung, tugaskan Ticket Officer untuk scan QR, dan unduh laporan penjualan (PDF &amp; Excel) dalam satu dasbor terpadu.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <button class="btn btn-accent-tiketin btn-lg fw-bold px-4" data-bs-toggle="modal" data-bs-target="#authModal" data-mode="register">
+              Buat Event Sekarang <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer-tiketin text-white py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="brand-badge"><i class="bi bi-ticket-perforated-fill"></i></span>
+            <span class="brand-text text-white">TIKET<span class="text-accent">IN</span></span>
+          </div>
+          <p class="text-white-75 small mb-3">
+            Online Ticket Booking &amp; Management System berbasis CodeIgniter 4 dan MySQL untuk digitalisasi pemesanan hingga validasi tiket acara.
+          </p>
+          <div class="small text-white-50">&copy; 2026 TIKETIN Platform. All rights reserved.</div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h6 class="fw-bold mb-3">Kategori Acara</h6>
+          <ul class="list-unstyled small text-white-75 d-grid gap-2">
+            <li>Seminar &amp; Workshop</li>
+            <li>Konser &amp; Pertunjukan</li>
+            <li>Kegiatan Pendidikan</li>
+            <li>Festival &amp; Pameran</li>
+            <li>Kegiatan Komunitas</li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h6 class="fw-bold mb-3">Peran Pengguna</h6>
+          <ul class="list-unstyled small text-white-75 d-grid gap-2">
+            <li><i class="bi bi-person-check me-2 text-accent"></i>Customer (Booking &amp; E-Ticket)</li>
+            <li><i class="bi bi-calendar-event me-2 text-accent"></i>Event Organizer (Kelola Acara)</li>
+            <li><i class="bi bi-qr-code me-2 text-accent"></i>Ticket Officer (Validasi Check-In)</li>
+            <li><i class="bi bi-shield-lock me-2 text-accent"></i>Super Admin (Monitoring &amp; Laporan)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL SIMULASI PEMESANAN TIKET -->
+  <div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold text-primary-dark" id="modalEventTitle">Detail Pemesanan</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-muted mb-3" id="modalEventMeta"></p>
+
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Pilih Kategori Tiket</label>
+            <select id="modalTicketTier" class="form-select"></select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Jumlah Tiket (Maks. 5)</label>
+            <input type="number" id="modalTicketQty" class="form-control" value="1" min="1" max="5" />
+          </div>
+
+          <div class="p-3 rounded-3 bg-light small">
+            <div class="d-flex justify-content-between mb-1">
+              <span>Subtotal Tiket</span>
+              <span id="summarySubtotal">Rp0</span>
+            </div>
+            <div class="d-flex justify-content-between mb-1">
+              <span>Biaya Admin</span>
+              <span>Rp5.000</span>
+            </div>
+            <hr class="my-2" />
+            <div class="d-flex justify-content-between fw-bold text-primary-dark fs-6">
+              <span>Total Pembayaran</span>
+              <span id="summaryTotal">Rp0</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-0 pt-0">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+          <button type="button" id="confirmBookingBtn" class="btn btn-primary-tiketin fw-semibold">
+            Lanjut Checkout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LOGIN / REGISTER -->
+  <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold text-primary-dark" id="authModalTitle">Masuk ke TIKETIN</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="authForm">
+            <div class="mb-2 d-none" id="nameFieldGroup">
+              <label class="form-label small fw-semibold">Nama Lengkap</label>
+              <input type="text" class="form-control form-control-sm" placeholder="Contoh: Denzel Daniels" />
+            </div>
+            <div class="mb-2">
+              <label class="form-label small fw-semibold">Email</label>
+              <input type="email" class="form-control form-control-sm" placeholder="nama@email.com" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Password</label>
+              <input type="password" class="form-control form-control-sm" placeholder="••••••••" required />
+            </div>
+            <button type="submit" class="btn btn-primary-tiketin w-100 btn-sm py-2 fw-semibold">Lanjutkan</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

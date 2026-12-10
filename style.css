@@ -1,0 +1,219 @@
+:root {
+    --tiketin-primary: #123B72;
+    --tiketin-secondary: #2563EB;
+    --tiketin-accent: #F59E0B;
+    --tiketin-bg: #F1F5F9;
+    --tiketin-text: #0F172A;
+  }
+  
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--tiketin-bg);
+    color: var(--tiketin-text);
+  }
+  
+  h1, h2, h3, h4, h5, .brand-text {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  
+  .fw-extrabold { font-weight: 800; }
+  .text-primary-dark { color: var(--tiketin-primary) !important; }
+  .text-secondary-blue { color: var(--tiketin-secondary) !important; }
+  .text-accent { color: var(--tiketin-accent) !important; }
+  .text-white-75 { color: rgba(255, 255, 255, 0.82); }
+  .extra-small { font-size: 0.72rem; }
+  .max-w-600 { max-width: 600px; }
+  
+  /* Navbar */
+  .navbar-tiketin {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(18, 59, 114, 0.08);
+  }
+  
+  .brand-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--tiketin-primary), var(--tiketin-secondary));
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+  }
+  
+  .brand-text {
+    font-weight: 800;
+    font-size: 1.35rem;
+    color: var(--tiketin-primary);
+    letter-spacing: -0.5px;
+  }
+  
+  .nav-link {
+    font-weight: 500;
+    color: #334155;
+  }
+  .nav-link:hover, .nav-link.active {
+    color: var(--tiketin-secondary);
+  }
+  
+  /* Buttons */
+  .btn-primary-tiketin {
+    background-color: var(--tiketin-primary);
+    border-color: var(--tiketin-primary);
+    color: #fff;
+    border-radius: 10px;
+  }
+  .btn-primary-tiketin:hover {
+    background-color: #0d2c56;
+    color: #fff;
+  }
+  
+  .btn-outline-tiketin {
+    border: 1.5px solid var(--tiketin-primary);
+    color: var(--tiketin-primary);
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  .btn-outline-tiketin:hover {
+    background-color: var(--tiketin-primary);
+    color: #fff;
+  }
+  
+  .btn-accent-tiketin {
+    background-color: var(--tiketin-accent);
+    border-color: var(--tiketin-accent);
+    color: #0F172A;
+  }
+  .btn-accent-tiketin:hover {
+    background-color: #d97706;
+    color: #0F172A;
+  }
+  
+  /* Hero Section */
+  .hero-section {
+    background: radial-gradient(circle at top right, #2563EB 0%, #123B72 58%, #0B2549 100%);
+    padding: 4.5rem 0 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .pill-tag {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  
+  .search-card {
+    background: #ffffff;
+  }
+  
+  @media (min-width: 768px) {
+    .border-start-md {
+      border-left: 1px solid #e2e8f0;
+    }
+  }
+  
+  /* E-Ticket Mockup Card */
+  .eticket-showcase {
+    max-width: 390px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 24px 48px rgba(7, 22, 46, 0.35);
+  }
+  
+  .eticket-top {
+    background: linear-gradient(135deg, #1E40AF, #123B72);
+    padding: 1.5rem;
+  }
+  
+  .eticket-divider {
+    height: 16px;
+    background: #fff;
+    border-top: 2px dashed #cbd5e1;
+    position: relative;
+  }
+  
+  .eticket-bottom {
+    padding: 0.75rem 1.5rem 1.5rem;
+  }
+  
+  .qr-box {
+    background: #f8fafc;
+  }
+  
+  /* Filter Pills & Event Cards */
+  .pill-filter {
+    background: #fff;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-weight: 500;
+  }
+  .pill-filter.active, .pill-filter:hover {
+    background: var(--tiketin-secondary);
+    border-color: var(--tiketin-secondary);
+    color: #fff;
+  }
+  
+  .event-card {
+    background: #fff;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 32px rgba(18, 59, 114, 0.1);
+  }
+  
+  .event-thumb {
+    height: 175px;
+    object-fit: cover;
+    width: 100%;
+  }
+  
+  .category-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(18, 59, 114, 0.9);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  
+  /* Step Cards & CTA */
+  .step-card {
+    background: var(--tiketin-bg);
+    border: 1px solid rgba(18, 59, 114, 0.08);
+  }
+  
+  .step-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--tiketin-secondary);
+    color: #fff;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .cta-organizer {
+    background: linear-gradient(120deg, var(--tiketin-primary) 0%, #1D4ED8 100%);
+  }
+  
+  .footer-tiketin {
+    background-color: #0B2549;
+  }
